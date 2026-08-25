@@ -1,0 +1,17 @@
+configure_event_notifications:
+  name: Configure event notifications
+  description: Configure the GDS to POST events to this Home Assistant instance.
+  fields:
+    config_entry_id:
+      name: Configuration entry
+      description: The config entry ID shown in Home Assistant diagnostics.
+      required: true
+      selector:
+        text:
+    base_url:
+      name: Home Assistant URL
+      description: Optional URL reachable by the GDS, for example http://192.168.1.10:8123.
+      required: false
+      selector:
+        text:
+

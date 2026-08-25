@@ -1,0 +1,53 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This GDS is already configured.",
+      "discovery_error": "The discovered GDS information is no longer available.",
+      "not_grandstream_gds": "The discovered service is not a Grandstream GDS."
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the GDS.",
+      "invalid_auth": "Invalid username or password.",
+      "required_door_2_pin": "Enter the remote PIN for Door 2."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "host": "Host or IP address",
+          "name": "Name",
+          "password": "Web password",
+          "enable_door_2": "Enable Door 2 (ALMOUT1)",
+          "port": "HTTP(S) port",
+          "remote_pin": "Remote door PIN",
+          "remote_pin_2": "Remote PIN for Door 2",
+          "rtsp_port": "RTSP port",
+          "stream": "RTSP stream path",
+          "use_ssl": "Use HTTPS",
+          "username": "Username",
+          "verify_ssl": "Verify TLS certificate"
+        }
+      },
+      "zeroconf_confirm": {
+        "description": "A Grandstream GDS was discovered. Enter its credentials to add it.",
+        "data": {
+          "enable_door_2": "Enable Door 2 (ALMOUT1)",
+          "password": "Web password",
+          "remote_pin": "Remote PIN for Door 1",
+          "remote_pin_2": "Remote PIN for Door 2",
+          "rtsp_port": "RTSP port",
+          "stream": "RTSP stream path",
+          "username": "Username",
+          "verify_ssl": "Verify TLS certificate"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "open_door_1": {"name": "Open Door 1"},
+      "open_door_2": {"name": "Open Door 2"}
+    },
+    "camera": {"camera": {"name": "Camera"}},
+    "sensor": {"last_event": {"name": "Last event"}}
+  }
+}
