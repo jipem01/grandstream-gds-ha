@@ -3,9 +3,8 @@
 from aiohttp import web
 
 from homeassistant.components import webhook
-from homeassistant.helpers.dispatcher import async_dispatcher_send
-
-from .const import CONF_WEBHOOK_ID, DOMAIN, EVENT_GDS, SIGNAL_EVENT
+from .const import CONF_WEBHOOK_ID, DATA_EVENT_CALLBACKS, DOMAIN, EVENT_GDS
+from .snapshot import async_capture_event_snapshot
 
 
 def async_register_webhook(hass, entry) -> None:
@@ -48,8 +47,19 @@ async def _handle_webhook(hass, webhook_id, request):
     )
     if entry is None:
         return web.Response(status=404)
-    event_data = {"config_entry_id": entry.entry_id, "webhook_id": webhook_id, **payload}
+    # The webhook ID grants access to this endpoint and must not be exposed in
+    # entity attributes or on the Home Assistant event bus.
+    event_data = {"config_entry_id": entry.entry_id, **payload}
+    callbacks = (
+        hass.data.get(DOMAIN, {})
+        .get(DATA_EVENT_CALLBACKS, {})
+        .get(entry.entry_id, set())
+    )
+    for callback in tuple(callbacks):
+        callback(event_data)
     hass.bus.async_fire(EVENT_GDS, event_data)
-    async_dispatcher_send(hass, SIGNAL_EVENT.format(entry_id=entry.entry_id), payload)
+    hass.async_create_task(
+        async_capture_event_snapshot(hass, entry, event_data),
+        f"Capture Grandstream GDS event snapshot for {entry.title}",
+    )
     return web.Response(text="OK")
-

@@ -4,14 +4,144 @@ configure_event_notifications:
   fields:
     config_entry_id:
       name: Configuration entry
-      description: The config entry ID shown in Home Assistant diagnostics.
+      description: The Grandstream GDS configuration to update.
       required: true
       selector:
-        text:
+        config_entry:
+          integration: grandstream_gds
     base_url:
       name: Home Assistant URL
       description: Optional URL reachable by the GDS, for example http://192.168.1.10:8123.
       required: false
       selector:
         text:
+    default_call_number:
+      name: Default doorbell call number
+      description: Optional number to configure only when the GDS doorbell destination is empty.
+      required: false
+      example: "1004"
+      selector:
+        text:
 
+start_call:
+  name: Call the intercom
+  description: Call the registered GDS SIP account directly, without asking the GDS to call back.
+  fields:
+    config_entry_id:
+      name: Configuration entry
+      description: The Grandstream GDS that starts the call.
+      required: true
+      selector:
+        config_entry:
+          integration: grandstream_gds
+    contact_user:
+      name: GDS SIP account
+      description: Optional SIP user to select when several GDS accounts are registered with Home Assistant.
+      required: false
+      example: "1000"
+      selector:
+        text:
+
+hangup_call:
+  name: Hang up direct SIP call
+  description: End the SIP call currently handled by the GDS.
+  fields:
+    config_entry_id:
+      name: Configuration entry
+      description: The Grandstream GDS whose current call must end.
+      required: true
+      selector:
+        config_entry:
+          integration: grandstream_gds
+
+reject_call:
+  name: Reject direct SIP call
+  description: Reject the incoming SIP call currently ringing on Home Assistant.
+  fields:
+    config_entry_id:
+      name: Configuration entry
+      required: true
+      selector:
+        config_entry:
+          integration: grandstream_gds
+
+answer_call:
+  name: Answer direct SIP call
+  description: Answer the incoming GDS call and start the local RTP audio receiver.
+  fields:
+    config_entry_id:
+      name: Configuration entry
+      required: true
+      selector:
+        config_entry:
+          integration: grandstream_gds
+
+send_test_tone:
+  name: Send RTP test tone
+  description: Send a short 440 Hz PCMU tone to the GDS during an answered call.
+  fields:
+    config_entry_id:
+      name: Configuration entry
+      required: true
+      selector:
+        config_entry:
+          integration: grandstream_gds
+    duration:
+      name: Duration
+      description: Tone duration in seconds.
+      default: 2
+      selector:
+        number:
+          min: 0.2
+          max: 60
+          step: 0.1
+          unit_of_measurement: s
+
+configure_time:
+  name: Configure time synchronization
+  description: Configure NTP and synchronize the GDS time zone and daylight saving setting with Home Assistant.
+  fields:
+    config_entry_id:
+      name: Configuration entry
+      required: true
+      selector:
+        config_entry:
+          integration: grandstream_gds
+    ntp_server:
+      name: NTP server
+      description: Defaults to pool.ntp.org.
+      required: false
+      example: "pool.ntp.org"
+      selector:
+        text:
+    timezone_code:
+      name: GDS time zone code
+      description: Optional override; normally derived from the Home Assistant time zone.
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 56
+          mode: box
+    daylight_saving:
+      name: Daylight saving time
+      description: Optional override; normally detected from the Home Assistant time zone.
+      required: false
+      selector:
+        boolean:
+    daylight_saving_rule:
+      name: Custom daylight saving rule
+      description: Optional raw Grandstream rule (P10005). Leave empty to use the device default.
+      required: false
+      selector:
+        text:
+    update_interval:
+      name: NTP update interval
+      description: Synchronization interval in minutes (60 to 1440).
+      required: false
+      default: 1440
+      selector:
+        number:
+          min: 60
+          max: 1440
+          mode: box

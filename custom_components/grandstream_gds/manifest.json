@@ -2,13 +2,14 @@
   "codeowners": ["@jipem01"],
   "config_flow": true,
   "documentation": "https://github.com/jipem01/grandstream-gds-ha",
+  "dependencies": ["frontend", "http"],
   "domain": "grandstream_gds",
   "integration_type": "device",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/jipem01/grandstream-gds-ha/issues",
   "name": "Grandstream GDS37xx",
-  "requirements": [],
-  "version": "0.1.0",
+  "requirements": ["pysnmp==7.1.27"],
+  "version": "1.0.0",
   "zeroconf": [
     {"type": "_http._tcp.local.", "name": "gds*"},
     {"type": "_https._tcp.local.", "name": "gds*"}

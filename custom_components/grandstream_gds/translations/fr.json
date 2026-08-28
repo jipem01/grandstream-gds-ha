@@ -39,15 +39,166 @@
           "username": "Nom d’utilisateur",
           "verify_ssl": "Vérifier le certificat TLS"
         }
+      },
+      "pins": {
+        "description": "Le GDS n’a pas renvoyé un ou plusieurs PIN distants. Saisissez uniquement les valeurs manquantes.",
+        "data": {
+          "remote_pin": "PIN distant de la porte 1",
+          "remote_pin_2": "PIN distant de la porte 2"
+        }
+      },
+      "connection": {
+        "description": "La détection automatique HTTPS/HTTP a échoué. Saisissez le point d’accès Web personnalisé du GDS.",
+        "data": {
+          "use_ssl": "Utiliser HTTPS",
+          "verify_ssl": "Vérifier le certificat TLS",
+          "port": "Port HTTP(S)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options Grandstream GDS",
+        "menu_options": {
+          "snapshots": "Captures sur événements",
+          "sip": "Serveur SIP direct",
+          "snmp": "Supervision SNMP",
+          "popup": "Fenêtre d’appel"
+        }
+      },
+      "options_menu": {
+        "title": "Options Grandstream GDS",
+        "description": "Choisissez la rubrique de paramètres à modifier."
+      },
+      "snapshots": {
+        "title": "Captures sur événements",
+        "description": "Choisissez les événements du GDS qui enregistrent automatiquement une capture dans les médias Home Assistant.",
+        "data": {
+          "snapshot_doorbell": "Capturer lors d’un appui sur la sonnette",
+          "snapshot_door_opening": "Capturer lors d’une ouverture de porte",
+          "snapshot_call": "Capturer lors d’un appel SIP/téléphonique",
+          "snapshot_motion": "Capturer lors d’une détection de mouvement",
+          "snapshot_alarm": "Capturer lors d’une alarme"
+        }
+      },
+      "sip": {
+        "title": "Serveur SIP direct",
+        "description": "Configure l’écoute SIP utilisée pour les appels directs entre le GDS et Home Assistant. Son activation ouvre le port UDP choisi sur l’hôte Home Assistant.",
+        "data": {
+          "direct_sip_enabled": "Activer l’écoute SIP directe (expérimental)",
+          "sip_bind_address": "Adresse d’écoute SIP",
+          "sip_port": "Port UDP SIP",
+          "sip_broadcast_number": "Numéro faisant sonner tous les clients",
+          "sip_auth_enabled": "Exiger l’authentification SIP Digest",
+          "sip_auth_username": "Identifiant d’authentification SIP",
+          "sip_auth_password": "Mot de passe d’authentification SIP"
+        },
+        "error": {
+          "sip_auth_credentials_required": "Saisissez l’identifiant et le mot de passe d’authentification SIP."
+        }
+      },
+      "snmp": {
+        "title": "Supervision SNMP",
+        "description": "Configure la découverte SNMP v2c pour les informations indisponibles dans les notifications d’événements.",
+        "data": {
+          "snmp_enabled": "Activer la découverte SNMP",
+          "snmp_community": "Communauté SNMP v2c",
+          "snmp_port": "Port SNMP"
+        }
+      },
+      "popup": {
+        "title": "Fenêtre d’appel",
+        "description": "Choisissez entre la configuration de la fenêtre et la surcharge des entités détectées automatiquement.",
+        "menu_options": {
+          "popup_appearance": "Comportement, apparence et sonnerie",
+          "popup_advanced": "Entités utilisées — surcharge facultative"
+        }
+      },
+      "popup_appearance": {
+        "title": "Comportement, apparence et sonnerie",
+        "description": "Configure la fenêtre globale affichée sur toutes les vues Lovelace. Elle ne nécessite aucune carte interphone sur le tableau de bord.",
+        "data": {
+          "incoming_popup_enabled": "Afficher automatiquement la fenêtre interphone",
+          "incoming_popup_called_numbers": "Numéros destinataires acceptés par la fenêtre (facultatif, séparés par des virgules)",
+          "popup_camera_stream": "Flux de caméra",
+          "popup_ringtone_enabled": "Activer la sonnerie",
+          "popup_ringtone_sound": "Sonnerie",
+          "popup_ringtone_volume": "Volume de la sonnerie (%)",
+          "popup_ringtone_repeat": "Répéter jusqu’au décroché",
+          "popup_show_button_text": "Afficher le texte des boutons",
+          "popup_hide_when_card_visible": "Ne pas afficher la fenêtre lorsqu’une carte interphone compatible est visible",
+          "popup_door_1_label": "Libellé du bouton porte 1",
+          "popup_door_2_label": "Libellé du bouton porte 2",
+          "popup_door_1_icon": "Icône de la porte 1",
+          "popup_door_2_icon": "Icône de la porte 2",
+          "popup_answer_icon": "Icône du bouton appeler/décrocher",
+          "popup_hangup_icon": "Icône du bouton raccrocher",
+          "popup_microphone_icon": "Icône du bouton microphone",
+          "popup_mute_icon": "Icône du bouton écoute",
+          "popup_answer_show_text": "Afficher le texte du bouton appeler/décrocher",
+          "popup_hangup_show_text": "Afficher le texte du bouton raccrocher",
+          "popup_microphone_show_text": "Afficher le texte du bouton microphone",
+          "popup_mute_show_text": "Afficher le texte du bouton écoute",
+          "popup_door_1_show_text": "Afficher le texte du bouton porte 1",
+          "popup_door_2_show_text": "Afficher le texte du bouton porte 2"
+        }
+      },
+      "popup_advanced": {
+        "title": "Entités avancées de la fenêtre",
+        "description": "Laissez les champs vides pour utiliser les entités découvertes automatiquement pour ce GDS.",
+        "data": {
+          "popup_camera_entity": "Entité caméra (facultatif)",
+          "popup_door_1_entity": "Entité porte 1 (facultatif)",
+          "popup_door_2_entity": "Entité porte 2 (facultatif)",
+          "popup_ringing_entity": "Entité sonnerie (facultatif)",
+          "popup_calling_entity": "Entité appel (facultatif)",
+          "popup_sip_account": "Compte SIP du GDS (facultatif)"
+        }
+      }
+    },
+    "selector": {
+      "popup_ringtone_sound": {
+        "options": {
+          "ding_dong": "Ding-dong",
+          "classic": "Classique",
+          "chime": "Carillon",
+          "soft": "Douce"
+        }
       }
     }
   },
   "entity": {
+    "binary_sensor": {
+      "tamper": {"name": "Alarme anti-arrachement"},
+      "door_1_status": {"name": "Porte 1"},
+      "door_2_status": {"name": "Porte 2"},
+      "alarm_input_1": {"name": "Entrée d’alarme 1"},
+      "alarm_input_2": {"name": "Entrée d’alarme 2"},
+      "alarm_output": {"name": "Sortie d’alarme"},
+      "sip_registered": {"name": "SIP enregistré"},
+      "calling": {"name": "Appel en cours"},
+      "ringing": {"name": "Sonnerie en cours"}
+    },
     "button": {
       "open_door_1": {"name": "Ouvrir la porte 1"},
       "open_door_2": {"name": "Ouvrir la porte 2"}
     },
-    "camera": {"camera": {"name": "Caméra"}},
-    "sensor": {"last_event": {"name": "Dernier événement"}}
+    "camera": {
+      "camera_high": {"name": "Caméra - flux 1 (haute résolution)"},
+      "camera_medium": {"name": "Caméra - flux 2 (résolution intermédiaire)"},
+      "camera_low": {"name": "Caméra - flux 3 (basse résolution)"}
+    },
+    "sensor": {
+      "temperature": {"name": "Température système"},
+      "uptime": {"name": "Durée de fonctionnement"},
+      "firmware": {"name": "Micrologiciel"},
+      "last_event": {"name": "Dernier événement"},
+      "last_door_opening": {"name": "Dernière ouverture de porte"},
+      "last_door_user": {"name": "Dernier utilisateur ayant ouvert"},
+      "last_call": {"name": "Dernier appel"},
+      "sip_registered_devices": {"name": "Équipements SIP enregistrés"}
+    }
   }
 }
