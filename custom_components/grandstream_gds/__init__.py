@@ -90,9 +90,9 @@ from .webhook import async_register_webhook, async_unregister_webhook
 
 GrandstreamConfigEntry = ConfigEntry[GrandstreamGDSClient]
 
-FRONTEND_URL = "/grandstream_gds/grandstream-gds-intercom.js?v=53"
+FRONTEND_URL = "/grandstream_gds/grandstream-gds-intercom.js?v=54"
 FRONTEND_URL_BASE = "/grandstream_gds/grandstream-gds-intercom.js"
-FRONTEND_LOADER_URL = "/grandstream_gds/grandstream-gds-loader.js?v=53"
+FRONTEND_LOADER_URL = "/grandstream_gds/grandstream-gds-loader.js?v=54"
 
 
 async def _async_register_lovelace_resource(hass: HomeAssistant) -> bool:

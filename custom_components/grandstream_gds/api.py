@@ -87,6 +87,12 @@ def _xml_value(payload: str, name: str) -> str | None:
     return node.text if node is not None else None
 
 
+def _dial_number(value: str | None) -> str | None:
+    """Normalize a single GDS dial value, including its common trailing comma."""
+    normalized = (value or "").strip().rstrip(",").strip()
+    return normalized or None
+
+
 class GrandstreamGDSClient:
     """Client using a Home Assistant-managed aiohttp session."""
 
@@ -181,14 +187,14 @@ class GrandstreamGDSClient:
             door_2_enabled=door_2_enabled,
             remote_pin_2=readable_pin("P15460") if door_2_enabled else None,
             http_api_mode=int(mode) if mode and mode.isdigit() else 0,
-            doorbell_call_number=(_xml_value(payload, "P10462") or "").strip() or None,
+            doorbell_call_number=_dial_number(_xml_value(payload, "P10462")),
         )
 
     async def configure_doorbell_call_number_if_empty(
         self, default_number: str
     ) -> str:
         """Set the doorbell destination only when the GDS has no configured value."""
-        number = default_number.strip()
+        number = _dial_number(default_number)
         if not number:
             raise ValueError("The default doorbell call number cannot be empty")
         settings = await self.get_door_settings()

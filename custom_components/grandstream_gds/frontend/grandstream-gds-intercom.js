@@ -1,4 +1,28 @@
-window.grandstreamGdsFrontendVersion = "53";
+window.grandstreamGdsFrontendVersion = "54";
+
+async function loadGrandstreamCardHelpers() {
+  if (typeof window.loadCardHelpers === "function") return window.loadCardHelpers();
+  if (!window.grandstreamGdsCardHelpersLoading) {
+    window.grandstreamGdsCardHelpersLoading = (async () => {
+      await customElements.whenDefined("partial-panel-resolver");
+      const resolver = document.createElement("partial-panel-resolver");
+      const routeName = "grandstream-gds-lovelace-loader";
+      const routes = resolver._getRoutes?.([
+        { component_name: "lovelace", url_path: routeName },
+      ]);
+      await routes?.routes?.[routeName]?.load?.();
+      for (let attempt = 0; attempt < 100; attempt += 1) {
+        if (typeof window.loadCardHelpers === "function") return window.loadCardHelpers();
+        await new Promise((resolve) => window.setTimeout(resolve, 50));
+      }
+      throw new Error("Home Assistant card helpers did not become available");
+    })().catch((error) => {
+      window.grandstreamGdsCardHelpersLoading = null;
+      throw error;
+    });
+  }
+  return window.grandstreamGdsCardHelpersLoading;
+}
 
 class GrandstreamGdsIncomingCallPresenter {
   constructor() {
@@ -675,8 +699,9 @@ class GrandstreamGdsIntercom extends HTMLElement {
     if (!this.config.camera_entity) {
       return;
     }
+    container.textContent = "Chargement de la caméra…";
     try {
-      const helpers = await window.loadCardHelpers();
+      const helpers = await loadGrandstreamCardHelpers();
       if (this._cameraCard) return;
       this._cameraCard = helpers.createCardElement({
         type: "picture-entity",

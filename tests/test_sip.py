@@ -138,6 +138,29 @@ class SipTests(unittest.TestCase):
         self.assertTrue(transitions[-1][1]["broadcast"] is False)
         protocol.hangup()
 
+        broadcast = INVITE.replace(b"sip:ha@192.168.1.10", b"sip:1004@192.168.1.10")
+        protocol.datagram_received(broadcast, ("192.168.1.20", 5060))
+        self.assertIn(b"180 Ringing", transport.packets[-1][0])
+        self.assertEqual(transitions[-1][1]["called_number"], "1004")
+        self.assertTrue(transitions[-1][1]["broadcast"])
+        protocol.hangup()
+
+        distinct_user = INVITE.replace(
+            b"sip:ha@192.168.1.10", b"sip:1004,@192.168.1.10"
+        )
+        protocol.datagram_received(distinct_user, ("192.168.1.20", 5060))
+        self.assertIn(b"180 Ringing", transport.packets[-1][0])
+        self.assertEqual(transitions[-1][1]["called_number"], "1004")
+        self.assertTrue(transitions[-1][1]["broadcast"])
+        protocol.hangup()
+
+        generic_user = INVITE.replace(
+            b"sip:ha@192.168.1.10", b"sip:frontdesk,@192.168.1.10"
+        )
+        protocol.datagram_received(generic_user, ("192.168.1.20", 5060))
+        self.assertEqual(transitions[-1][1]["called_number"], "frontdesk,")
+        self.assertFalse(transitions[-1][1]["broadcast"])
+
         missing = INVITE.replace(
             b"INVITE sip:ha@192.168.1.10", b"INVITE sip:192.168.1.10"
         )

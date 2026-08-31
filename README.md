@@ -136,7 +136,7 @@ on the development conversation.
   the card is available after restart without a manually maintained JavaScript resource. The
   four-tab visual editor (**General**, **Calls**, **Buttons**, **Advanced**) also works in Home
   Assistant.
-- After loading frontend version 53 with a forced browser refresh, visible cards immediately
+- After loading frontend version 54 with a forced browser refresh, visible cards immediately
   reflect both Ringing and Calling state transitions and switch their contextual call button.
 - First-answer ownership is validated across PC and phone: the answering browser retains audio and
   hang-up controls, the other browser cannot take over the call, and its popup closes automatically
@@ -144,7 +144,7 @@ on the development conversation.
 - Live browser route registration is validated on the real GDS3710: a supported number rings the
   expected Home Assistant clients, while an unsupported number is rejected before Ringing and the
   call terminates on the GDS without opening a card or popup.
-- Frontend version 53 is validated in a fresh browser context: its globally injected loader starts
+- Frontend version 53 was validated in a fresh browser context: its globally injected loader starts
   before any intercom card is rendered, inventories the saved Lovelace dashboards, discovers the
   target card, and navigates to its view on an incoming call without requiring that view to have
   been opened previously.
@@ -157,6 +157,14 @@ on the development conversation.
 
 ### Implemented, awaiting or requiring more real-device testing
 
+- The discovered GDS doorbell destination tolerates the trailing comma that the device adds to its
+  comma-separated HTTP configuration value (for example `1003,`). Because some firmware may carry
+  this delimiter into the SIP Request-URI, the same compatibility rule is applied only to a numeric
+  extension followed by one comma; generic SIP user identifiers remain exact. This production fix
+  requires confirmation on the affected instance.
+- Frontend version 54 explicitly initializes Home Assistant's native Lovelace card helpers when the
+  global loader runs before any dashboard, preventing the camera card from depending on a previous
+  Lovelace render. This regression fix requires one fresh-browser camera retest.
 - Automatic discovery of the GDS doorbell call destination (`P10462`). The
   event-notification configuration action can populate a default destination only when the
   GDS field is empty; real-device validation is still required. This is the destination used

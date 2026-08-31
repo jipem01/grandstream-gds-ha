@@ -127,6 +127,21 @@ def sip_uri_user(value: str | None) -> str | None:
     return match.group(1)
 
 
+def sip_dial_number(value: str | None) -> str | None:
+    """Normalize a GDS numeric extension while preserving generic SIP users.
+
+    The GDS serializes its comma-separated doorbell target list with a trailing
+    comma even when it contains a single extension. Some firmware also carries
+    that delimiter into the Request-URI user. A comma remains significant for
+    every non-numeric, generic SIP user.
+    """
+    normalized = (value or "").strip()
+    numeric_list_item = re.fullmatch(r"([0-9]+),", normalized)
+    if numeric_list_item:
+        normalized = numeric_list_item.group(1)
+    return normalized or None
+
+
 def sip_uri_host(value: str | None) -> str | None:
     """Extract a normalized host from a SIP server value or URI."""
     if not value:
@@ -320,7 +335,7 @@ class DirectSipProtocol(asyncio.DatagramProtocol):
     ) -> None:
         self.state_callback = state_callback
         self.hangup_callback = hangup_callback
-        self.broadcast_number = broadcast_number or None
+        self.broadcast_number = sip_dial_number(broadcast_number)
         self.auth_username = auth_username or None
         self.auth_password = auth_password or None
         self.auth_realm = "Home Assistant Grandstream GDS"
@@ -609,7 +624,7 @@ class DirectSipProtocol(asyncio.DatagramProtocol):
 
     def _invite(self, request: SipRequest, addr: tuple[str, int]) -> None:
         call_id = request.headers.get("call-id")
-        called_number = sip_uri_user(request.uri)
+        called_number = sip_dial_number(sip_uri_user(request.uri))
         from_number = sip_uri_user(request.headers.get("from"))
         if not called_number:
             self._send(request, addr, 484, "Address Incomplete")

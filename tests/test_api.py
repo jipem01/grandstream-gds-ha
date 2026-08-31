@@ -82,7 +82,7 @@ class DirectCallTests(unittest.IsolatedAsyncioTestCase):
         self.client._xml_request.return_value = """
             <Configuration><ResCode>0</ResCode><P10457>1234</P10457>
             <P15450>1</P15450><P15460>5678</P15460>
-            <P15424>1</P15424><P10462>1004</P10462></Configuration>
+            <P15424>1</P15424><P10462>1004,</P10462></Configuration>
         """
         settings = await self.client.get_door_settings()
         self.assertEqual(settings.remote_pin, "1234")
