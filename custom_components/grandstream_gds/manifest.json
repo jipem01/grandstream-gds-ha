@@ -9,7 +9,7 @@
   "issue_tracker": "https://github.com/jipem01/grandstream-gds-ha/issues",
   "name": "Grandstream GDS37xx",
   "requirements": ["pysnmp==7.1.27"],
-  "version": "1.0.0",
+  "version": "1.0.1",
   "zeroconf": [
     {"type": "_http._tcp.local.", "name": "gds*"},
     {"type": "_https._tcp.local.", "name": "gds*"}
