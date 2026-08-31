@@ -81,6 +81,17 @@ separate from the user-facing README and should be updated with each functional 
 
 ## Roadmap
 
+### V2 architecture: vendor-neutral intercom core
+
+- Separate the Home Assistant entities, Lovelace frontend, call routing, SIP/RTP engine and browser
+  WebSocket media bridge from vendor-specific device control.
+- Define a hardware-adapter interface for authentication, capability discovery, doors, cameras,
+  snapshots, notification programming, status and diagnostics.
+- Keep GDS371x and GDS372x as separate Grandstream adapters and allow future adapters for other
+  SIP/RTSP intercom manufacturers without duplicating the Home Assistant or frontend layers.
+- Treat this as a V2 refactor rather than a 1.x requirement so stable GDS3710 behavior remains the
+  priority during the current release cycle.
+
 ### Call policies and routing
 
 - Separate a genuinely unknown number from a known destination with no connected eligible client.
@@ -99,6 +110,24 @@ separate from the user-facing README and should be updated with each functional 
 
 ### Configuration and protocol hardening
 
+- Validate the GDS3712 as the second member of the shared GDS371x firmware family. Core HTTP, SIP,
+  RTSP, snapshot, notification and both-relay paths are expected to be reusable; keypad/RFID
+  features are model-dependent.
+- Add GDS3725/GDS3726/GDS3727 through a family-specific adapter after collecting the endpoints and
+  non-secret configuration mappings listed in `docs/GDS372X_COMPATIBILITY.md`. Reuse the shared SIP,
+  webhook, entity and frontend layers, but do not assume the GDS371x login, P-values, snapshot URL
+  or `/0`, `/4`, `/8` RTSP paths.
+- Replace broad SNMP discovery with targeted reads from the official Grandstream GDS MIB when SNMP
+  is enabled. Use `systemTemperature` (`1.3.6.1.4.1.42397.1.3.2.7.0`) to refresh temperature
+  periodically without opening a Web session, while retaining the initial HTTP value if SNMP is
+  unavailable.
+- Read `versionBoot`, `versionCore`, `versionBase` and `versionProg` through SNMP at a slower cadence
+  and confirm on the physical GDS which value corresponds to the user-visible firmware version
+  before replacing the HTTP-derived firmware value. Keep the remaining version components in
+  diagnostics or attributes.
+- Keep transient doorbell, door, alarm and call events driven exclusively by HTTP notifications and
+  direct SIP. SNMP polling and the limited periodic trap are not reliable backups for short-lived
+  events and must not introduce competing state sources.
 - Configure all required GDS settings from Home Assistant while previewing changes and preserving
   unrelated settings.
 - Generate or accept a SIP secret and configure it on both HA and the selected GDS account.
@@ -107,4 +136,3 @@ separate from the user-facing README and should be updated with each functional 
 - Evaluate WebRTC only if broader testing shows a material advantage over the authenticated
   Home Assistant WebSocket bridge.
 - Add broader Home Assistant integration, packaging and release tests.
-

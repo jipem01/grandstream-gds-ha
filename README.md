@@ -8,22 +8,24 @@ without requiring Asterisk or another PBX.
 
 ## Features
 
-- UI configuration with Grandstream challenge/response authentication.
+- Setup from the Home Assistant interface.
 - Bonjour/mDNS discovery and automatic HTTPS, HTTP, RTSP, door and SIP-account detection.
 - Door 1 control and optional Door 2 control with independent remote PINs.
 - Three RTSP camera entities with authenticated JPEG previews.
 - Local event webhook, detailed Home Assistant events and event-triggered snapshots in Media.
 - Door, alarm, tamper, SIP-registration, call-state and internal-temperature entities.
-- Optional SNMP discovery for information unavailable through event notifications.
-- Direct authenticated or unauthenticated SIP registration, incoming and outgoing calls, G.711 PCMU
-  audio, first-answer ownership and registered-device tracking.
+- Optional SNMP monitoring.
+- Direct incoming and outgoing calls with bidirectional browser audio and no external PBX.
 - Visual Lovelace intercom card with camera, doors, configurable buttons, ringtone and call routing.
 - Configurable global incoming-call popup and automatic navigation to an intercom dashboard.
 - Actions for GDS event notifications and NTP/time-zone configuration.
-- Redacted diagnostics that exclude passwords, remote PINs, SNMP community and webhook tokens.
+- Home Assistant diagnostics for troubleshooting.
 
-See [CHANGELOG.md](CHANGELOG.md) for release changes and [DEVELOPMENT.md](DEVELOPMENT.md) for the
-real-device validation matrix, known limitations and roadmap.
+## Supported models
+
+- **GDS3710**
+
+Other GDS models are not currently supported.
 
 ## Installation
 
@@ -31,13 +33,8 @@ Use the **Open in HACS** button above, or add this repository as a custom HACS i
 repository. Restart Home Assistant, then go to **Settings → Devices & services → Add integration**
 and search for **Grandstream GDS37xx**.
 
-The GDS must allow HTTP API remote door opening in **Challenge + Response** mode. Door 2 is
-deliberately opt-in: enable it only when `ALMOUT1` is configured as **Open Door**, because that
-output may otherwise control an alarm.
-
-Initial status is read at startup. Event-driven states then use the webhook so the integration does
-not repeatedly invalidate an administrator Web UI session. SNMP is used only for information not
-available through event notifications.
+The GDS must allow HTTP API remote door opening in **Challenge + Response** mode. Enable Door 2 only
+when `ALMOUT1` is configured as **Open Door**, because that output may otherwise control an alarm.
 
 ## Event notifications and snapshots
 
@@ -62,18 +59,12 @@ snapshot delivery.
 
 ## Direct SIP
 
-The integration can register the GDS, optionally authenticate registrations with SIP Digest,
-receive, reject, answer, place and hang up calls, negotiate G.711, and exchange bidirectional PCMU
-audio with browsers. Configure the same SIP username and password in the integration and selected
-GDS account, or explicitly select unauthenticated mode only on a trusted LAN.
+The integration can receive, answer and place calls directly, without Asterisk or another PBX.
+Configure the same optional SIP username and password in the integration and selected GDS account.
+Use unauthenticated mode only on a trusted network.
 
-The video remains on the RTSP camera. Browser audio and controls pass through authenticated Home
-Assistant WebSockets, including when HA is accessed through an HTTPS reverse proxy. Microphone
-access requires HTTPS except in browser-defined local secure contexts.
-
-The GDS stores its comma-separated doorbell destination with a trailing comma even for one numeric
-extension (for example `1003,`). The integration handles that device-specific representation while
-preserving generic SIP user identifiers.
+Video uses the configured RTSP camera. Microphone access requires HTTPS except in browser-defined
+local secure contexts.
 
 ## Intercom card
 
@@ -115,9 +106,8 @@ icons are configurable. It can be suppressed when a compatible card is already v
 - If a call is rejected, inspect `grandstream_gds_event` for `called_number` and `reason`.
 - Download integration diagnostics for bug reports; current releases redact credentials and tokens.
 
-## Development and license
+## Project information
 
-The project is licensed under the [MIT License](LICENSE). Contributions may use AI-assisted
-development tools, including ChatGPT and Codex. Contributors remain responsible for reviewing,
-testing, licensing and the security of submitted code.
-
+- [Release notes](CHANGELOG.md)
+- [Development status and roadmap](DEVELOPMENT.md)
+- [MIT License](LICENSE)
