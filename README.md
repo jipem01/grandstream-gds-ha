@@ -1,3 +1,4 @@
+[![License](https://img.shields.io/github/license/jipem01/grandstream-gds-ha?color=blue)](LICENSE)
 # Grandstream GDS37xx for Home Assistant
 
 [![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jipem01&repository=grandstream-gds-ha&category=integration)
